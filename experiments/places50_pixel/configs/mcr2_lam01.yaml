@@ -1,0 +1,63 @@
+# Places365-50 MCR² λ=0.1 消融
+loss_type: "mcr2"
+
+model:
+  name: "DiT-S/2"
+  input_size: 32
+  in_channels: 3
+  patch_size: 2
+  hidden_size: 384
+  depth: 12
+  num_heads: 6
+  mlp_ratio: 4.0
+  num_classes: 50
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "imagenet_pixel_cached"
+  data_dir: "./data/places50_pixels_32"
+  image_size: 32
+  num_workers: 0
+  preload_gpu: true
+
+training:
+  batch_size: 128
+  lr: 1.0e-4
+  epochs: 100
+  warmup_epochs: 0
+  weight_decay: 0.0
+  betas: [0.9, 0.95]
+  max_grad_norm: 1.0
+  prediction_type: "epsilon"
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  seed: 42
+  save_every: 25
+
+mcr2:
+  lambda_: 0.1
+  lambda_warmup_epochs: 10
+  eps: 0.5
+  normalize: true
+  ema_beta: 0.99
+  feature_layer: 5
+  pool_mode: "avg"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "ddim"
+  num_steps: 50
+  cfg_scale: 1.0
+
+logging:
+  use_wandb: false
+  log_every: 50
+  sample_every: 10
+  sample_size: 16

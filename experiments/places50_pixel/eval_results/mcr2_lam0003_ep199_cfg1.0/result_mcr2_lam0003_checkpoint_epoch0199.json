@@ -1,0 +1,13 @@
+{
+  "tag": "mcr2_lam0003_checkpoint_epoch0199",
+  "config": "experiments/places50_pixel/configs/mcr2_lam0003.yaml",
+  "checkpoint": "experiments/places50_pixel/outputs/mcr2_lam0003/checkpoint_epoch0199.pt",
+  "epoch": 199,
+  "num_samples": 10000,
+  "FID": 58.92,
+  "sFID": null,
+  "IS_mean": 6.68,
+  "IS_std": 0.18,
+  "Precision": 0.129,
+  "Recall": 0.2996
+}

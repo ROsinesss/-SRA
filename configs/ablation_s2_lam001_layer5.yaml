@@ -1,0 +1,60 @@
+# Ablation: DiT-S/2 MCR2 lambda=0.01 layer=5 (20ep)
+data:
+  data_dir: ./data/imagenet_latents
+  image_size: 32
+  name: imagenet_latent
+  num_workers: 8
+diffusion:
+  beta_end: 0.02
+  beta_schedule: linear
+  beta_start: 0.0001
+  num_timesteps: 1000
+logging:
+  log_every: 100
+  project: mcr2-diffusion-imagenet
+  sample_every: 10
+  save_every: 20
+  use_wandb: false
+loss_type: mcr2
+mcr2:
+  ema_beta: 0.99
+  eps: 0.5
+  feature_layer: 5
+  lambda_: 0.01
+  lambda_warmup_epochs: 5
+  normalize: true
+  pool_mode: avg
+model:
+  class_dropout_prob: 0.1
+  depth: 12
+  hidden_size: 384
+  in_channels: 4
+  input_size: 32
+  learn_sigma: false
+  mlp_ratio: 4.0
+  name: DiT-S/2
+  num_classes: 1000
+  num_heads: 6
+  patch_size: 2
+sampling:
+  cfg_scale: 1.5
+  num_steps: 50
+  sampler: ddim
+training:
+  batch_size: 256
+  betas:
+  - 0.9
+  - 0.95
+  ema_decay: 0.9999
+  epochs: 20
+  lr: 0.0001
+  max_grad_norm: 1.0
+  prediction_type: epsilon
+  seed: 42
+  use_amp: true
+  use_ema: true
+  warmup_epochs: 0
+  weight_decay: 0.0
+vae:
+  pretrained: /path/to/mcr2diff_project/pretrained/sd-vae-ft-ema
+  scale_factor: 0.18215

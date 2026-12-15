@@ -1,0 +1,62 @@
+# ============================================================================
+# ImageNet-50 Pixel-Level Baseline
+# Architecture: SiT-L/16 (DiT-L 主干 + velocity 预测 + Heun 采样)
+# Resolution:   256×256 raw pixel space (NO VAE)
+# Schedule:     Flow matching (continuous t ∈ (0,1)), 100 epochs
+# Effective batch: 96 (batch=96, accum=1)
+# ============================================================================
+
+loss_type: "baseline"
+
+model:
+  name: "DiT-L"            # 不在 MODEL_REGISTRY → train.py 走"直接构建"分支
+  input_size: 256
+  in_channels: 3
+  patch_size: 16           # 256/16=16 → 256 tokens (从 1024 减 4×, attn 快 16×)
+  hidden_size: 1024
+  depth: 24
+  num_heads: 16
+  mlp_ratio: 4.0
+  num_classes: 50
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "imagenet_pixel"            # ImageFolder + DataLoader workers (受 ulimit -v 30GB 限制, 不能用 cached)
+  data_dir: "./data/imagenet50_real"
+  image_size: 256
+  num_workers: 8                    # 每 worker 独立进程, 各自 30GB VM 上限
+
+training:
+  batch_size: 96           # patch=16 后激活大幅变小, batch 可提高
+  grad_accum_steps: 1      # 等效 batch=96
+  lr: 1.0e-4
+  epochs: 100              # A+B: 100ep 已足够收敛 95% (原 200)
+  warmup_epochs: 0         # 无 warmup (本仓库 setup 未实现)
+  weight_decay: 0.0
+  betas: [0.9, 0.99]
+  max_grad_norm: 1.0
+  prediction_type: "velocity"
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  use_compile: false
+  seed: 42
+  lr_schedule: "cosine"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "heun"
+  num_steps: 100
+  cfg_scale: 1.0           # 评估也只用 cfg=1.0 (no-CFG)
+
+logging:
+  use_wandb: false
+  log_every: 100
+  sample_every: 99999      # 关闭训练时采样以节省时间
+  save_every: 25           # 每 25 ep 存 ckpt

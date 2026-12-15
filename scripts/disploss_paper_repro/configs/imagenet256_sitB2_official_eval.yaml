@@ -1,0 +1,36 @@
+# Config for evaluating external SiT-B/2 ImageNet-256 latent checkpoints.
+# Use this with sample_adm_npz.py after downloading the official DispLoss B/2
+# checkpoint. This config is for ImageNet-1K, not IN50.
+
+loss_type: "baseline"
+
+model:
+  name: "SiT-B/2"
+  input_size: 32
+  in_channels: 4
+  patch_size: 2
+  hidden_size: 768
+  depth: 12
+  num_heads: 12
+  mlp_ratio: 4.0
+  num_classes: 1000
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+training:
+  prediction_type: "velocity"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "heun"
+  num_steps: 250
+  cfg_scale: 1.5
+
+vae:
+  pretrained: "/path/to/mcr2diff_project/pretrained/sd-vae-ft-ema"
+  scale_factor: 0.18215

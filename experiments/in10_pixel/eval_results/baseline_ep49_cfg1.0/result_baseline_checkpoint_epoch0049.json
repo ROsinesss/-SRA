@@ -1,0 +1,13 @@
+{
+  "tag": "baseline_checkpoint_epoch0049",
+  "config": "experiments/in10_pixel/configs/baseline.yaml",
+  "checkpoint": "experiments/in10_pixel/outputs/baseline/checkpoint_epoch0049.pt",
+  "epoch": 49,
+  "num_samples": 10000,
+  "FID": 412.84,
+  "sFID": null,
+  "IS_mean": 1.13,
+  "IS_std": 0.0,
+  "Precision": 0.9281,
+  "Recall": 0.0
+}

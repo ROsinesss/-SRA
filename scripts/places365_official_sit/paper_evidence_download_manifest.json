@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "default_remote_root": "/path/to/mcr2diff_project",
+  "global_excludes": [
+    "*.pt",
+    "*.pth",
+    "*.ckpt",
+    "*.safetensors",
+    "*.npz",
+    "*.npy",
+    "*.tar",
+    "*.tar.gz",
+    "*.zip",
+    "*/samples_*/*",
+    "*/sample_images/*",
+    "*/generated/*"
+  ],
+  "profiles": {
+    "step3": {
+      "required": [
+        "results/places365_fid_geometry_trajectory_layer5",
+        "results/places365_fid_geometry_trajectory_layer11",
+        "results/places365_core_geometry_spc8_k10",
+        "results/places365_core_geometry_spc16_k30",
+        "results/places365_core_geometry_spc32_k50"
+      ],
+      "optional": []
+    },
+    "main-seed0": {
+      "required": [
+        "results/eval_places365_sitB2_ft_mcrr_lam003_layer2_10ep",
+        "results/places365_evidence_pack_hashall_2026-07-12/manifests"
+      ],
+      "optional": [
+        "results/places365_evidence_pack_hashall_2026-07-12/README.md"
+      ]
+    },
+    "cifar-seed42": {
+      "required": [
+        "outputs/cifar10_sit_300",
+        "outputs/cifar10_sit_mcr2_L7_lam0003_300",
+        "outputs/cifar10_sit_mcr2_L7_lam05_300_seed42"
+      ],
+      "optional": [
+        "scripts/full_grid_sit_heun_results",
+        "scripts/l7_lam05_subspace_results",
+        "reports/2026-04-23_phase0_layer_e0/results",
+        "reports/2026-05-04_lam05_l7_revisit",
+        "reports/2026-05-05_sit_heun_rerun"
+      ]
+    },
+    "all-small": {
+      "extends": [
+        "step3",
+        "main-seed0",
+        "cifar-seed42"
+      ],
+      "required": [],
+      "optional": []
+    }
+  }
+}

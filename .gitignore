@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environments & IDEs
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Datasets, Pretrained Weights, Checkpoints & Large Outputs
+data/
+datasets/
+pretrained/
+logs/
+output/
+results/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.npz
+*.npy
+*.pb
+*.tar
+*.tar.gz
+*.zip
+*.png
+*.jpg
+*.pdf
+wandb/

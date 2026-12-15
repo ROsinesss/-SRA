@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/vvvvvjdy/SRA",
+  "commit": "1723f85069408f6df7d11db35549575c97bfa5b2",
+  "retrieved_client_date": "2026-10-17",
+  "files": {
+    "loss.py": "SiT-SRA/loss.py",
+    "sit.py": "SiT-SRA/models/sit.py",
+    "train.py": "SiT-SRA/train.py",
+    "LICENSE": "LICENSE"
+  },
+  "sha256": {
+    "loss.py": "c5dc9bf8408cb0fa0ba851a03a25698ce79b877158a074cc6b88d898b49b974b",
+    "sit.py": "0956ea80378021f97d6cb5741b897d47173ce6df6ac6b42b08b71caf6f4172c8",
+    "train.py": "4ca3074e0a58e3009fec6176c15f594d39a603770b0ba06dae481974f1547967",
+    "LICENSE": "0162729e0fa970f1dec395426bba6fd0af6f120a21ed66c1c8ae0fbe346e2077"
+  },
+  "policy": "Official source files are downloaded unchanged at the pinned commit; no server network access. train.py is parsed for update_ema only, never launched."
+}

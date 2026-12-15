@@ -1,0 +1,9 @@
+{
+  "source_relative": "results/places365_sitB2_ft_from_disploss_10ep_cached_hflip/checkpoints/0050000.pt",
+  "source_sha256": "c5c504c5ff31817339a66ffe910db5064928a22b3a981068cb2ff62a734e67ef",
+  "metadata_sha256": "2bb1a6a98d0775e6b055816b30c294eebde83f86d0c221794b271299319b73ad",
+  "cache_metadata_sha256": "93ba589a56a4655f3f7b92381e4c1eed3fc9a2d9f369f1c3c7fd5b4b774d700e",
+  "cache_labels_sha256": "d4c2726f864e836e29c68941e04e8691752f0893dcfee800a9cff2faeea21cd3",
+  "accepted_evidence": "places365_anchored_mid50k_v1_2k_RESULTS.tar.gz",
+  "scope": "Original50K raw source and full training cache linked to the accepted October17 warm-start evidence; no historical metrics reused"
+}

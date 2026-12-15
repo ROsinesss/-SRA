@@ -1,0 +1,261 @@
+# ============================================================================
+# Diffuse and Disperse (D&D) 复现 — token 平均 变体
+# ----------------------------------------------------------------------------
+# 与原论文区别:
+#   * 原论文: 把同一张图的 N 个 token 拼接成 (N*C) 维大向量做 dispersive loss
+#   * 本配置: 用同一张图 token 的均值 (C 维) 代替拼接
+# 对照基线: configs/cifar10_mcr2_ema_layer{5..9}_lam0003_300.yaml (MCR² 300ep)
+#   - 除 loss_type / lambda / pool_mode / feature_layer=2 外, 训练超参 100% 对齐
+# ============================================================================
+
+loss_type: "infonce"  # 复用 D&D 分散损失分支
+
+model:
+  name: "DiT-S/2"
+  input_size: 32
+  in_channels: 3
+  patch_size: 2
+  hidden_size: 384
+  depth: 12
+  num_heads: 6
+  mlp_ratio: 4.0
+  num_classes: 10
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "cifar10"
+  data_dir: "./datasets/cifar10"
+  image_size: 32
+  num_workers: 8
+
+training:
+  batch_size: 128
+  lr: 1.0e-4
+  epochs: 300
+  warmup_epochs: 0
+  weight_decay: 0.0
+  betas: [0.9, 0.95]
+  max_grad_norm: 1.0
+  prediction_type: "epsilon"
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  seed: 42
+
+# D&D 分散损失配置
+infonce:
+  lambda_: 0.5              # 与原论文 D&D CIFAR-10 一致 (MCR² 模板用 0.003, 量纲不同)
+  lambda_warmup_epochs: 20
+  feature_layer: 2          # ★ layer 2
+  pool_mode: "avg"          # ★ token 平均代替拼接 (本次实验关键改动)
+  tau: 0.1
+  normalize: true
+
+# 兼容: 保留 mcr2 段 (避免 KeyError)
+mcr2:
+  lambda_: 0.003
+  lambda_warmup_epochs: 20
+  eps: 0.5
+  normalize: true
+  ema_beta: 0.99
+  feature_layer: 2
+  pool_mode: "avg"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "ddim"
+  num_steps: 50
+  cfg_scale: 1.0
+
+logging:
+  use_wandb: false
+  project: "mcr2-diffusion"
+  log_every: 50            # 更频繁地打印 step 级指标 (loss/erank/‖Z‖/cos)
+  sample_every: 20
+  save_every: 20
+
+eval:
+  fid_every_n_epochs: 300
+  num_fid_samples: 10000
+  fid_batch_size: 256
+# ============================================================================
+# Diffuse and Disperse (D&D) 复现 — token 平均 变体
+# ----------------------------------------------------------------------------
+# 与原论文区别:
+#   * 原论文: 把同一张图的 N 个 token 拼接成 (N*C) 维大向量做 dispersive loss
+#   * 本配置: 用同一张图 token 的均值 (C 维) 代替拼接
+# 对照基线: configs/cifar10_mcr2_ema_layer{5..9}_lam0003_300.yaml (MCR² 300ep)
+#   - 除 loss_type / lambda / pool_mode / feature_layer=2 外, 所有训练超参 100% 对齐
+# ============================================================================
+
+loss_type: "infonce"  # 复用 D&D 分散损失分支
+
+model:
+  name: "DiT-S/2"
+  input_size: 32
+  in_channels: 3
+  patch_size: 2
+  hidden_size: 384
+  depth: 12
+  num_heads: 6
+  mlp_ratio: 4.0
+  num_classes: 10
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "cifar10"
+  data_dir: "./datasets/cifar10"
+  image_size: 32
+  num_workers: 8
+
+training:
+  batch_size: 128
+  lr: 1.0e-4
+  epochs: 300
+  warmup_epochs: 0
+  weight_decay: 0.0
+  betas: [0.9, 0.95]
+  max_grad_norm: 1.0
+  prediction_type: "epsilon"
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  seed: 42
+
+# D&D 分散损失配置
+infonce:
+  lambda_: 0.5              # 与原论文 D&D CIFAR-10 一致 (MCR² 模板用 0.003, 量纲不同)
+  lambda_warmup_epochs: 20
+  feature_layer: 2          # ★ layer 2 (与对照实验关心的层一致)
+  pool_mode: "avg"          # ★ token 平均代替拼接 (本次实验关键改动)
+  # 兼容字段, 不会被使用
+  tau: 0.1
+  normalize: true
+
+# 兼容: 保留 mcr2 段 (避免 KeyError)
+mcr2:
+  lambda_: 0.003
+  lambda_warmup_epochs: 20
+  eps: 0.5
+  normalize: true
+  ema_beta: 0.99
+  feature_layer: 2
+  pool_mode: "avg"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "ddim"
+  num_steps: 50
+  cfg_scale: 1.0
+
+logging:
+  use_wandb: false
+  project: "mcr2-diffusion"
+  log_every: 100
+  sample_every: 20
+  save_every: 20
+
+eval:
+  fid_every_n_epochs: 300
+  num_fid_samples: 10000
+  fid_batch_size: 256
+# ============================================================================
+# Diffuse and Disperse (D&D) 复现 — token 平均 变体
+# ----------------------------------------------------------------------------
+# 与原论文区别:
+#   * 原论文: 把同一张图的 N 个 token 拼接成 (N*C) 维大向量做 dispersive loss
+#   * 本配置: 用同一张图 token 的均值 (C 维) 代替拼接
+# 数据集: CIFAR-10
+# 中间层: layer 2 (DiT-S/2 第 3 个 Transformer block 的输出, 0-index=2)
+# Epoch:  300
+# ============================================================================
+
+loss_type: "infonce"  # 复用 D&D 分散损失分支
+
+model:
+  name: "DiT-S/2"
+  input_size: 32
+  in_channels: 3
+  patch_size: 2
+  hidden_size: 384
+  depth: 12
+  num_heads: 6
+  mlp_ratio: 4.0
+  num_classes: 10
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "cifar10"
+  data_dir: "./datasets/cifar10"
+  image_size: 32
+  num_workers: 8
+
+training:
+  batch_size: 128
+  lr: 1.0e-4
+  epochs: 300
+  warmup_epochs: 0
+  weight_decay: 0.0
+  betas: [0.9, 0.95]
+  max_grad_norm: 1.0
+  prediction_type: "epsilon"
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  seed: 42
+
+# D&D 分散损失配置
+infonce:
+  lambda_: 0.5              # 与原论文 CIFAR-10 配置一致
+  lambda_warmup_epochs: 20  # λ 线性预热轮数
+  feature_layer: 2          # 提取中间特征的 Transformer 块索引 (layer 2)
+  pool_mode: "avg"          # ★ 用 token 平均代替拼接 (本次实验关键改动)
+  # 兼容字段, 不会被使用
+  tau: 0.1
+  normalize: true
+
+# 兼容: 保留 mcr2 配置 (避免 KeyError)
+mcr2:
+  lambda_: 0.5
+  lambda_warmup_epochs: 20
+  eps: 0.5
+  normalize: true
+  ema_beta: 0.99
+  feature_layer: 2
+  pool_mode: "avg"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "ddim"
+  num_steps: 50
+  cfg_scale: 1.0
+
+logging:
+  use_wandb: false
+  project: "mcr2-diffusion"
+  log_every: 100
+  sample_every: 20
+  save_every: 20
+
+eval:
+  fid_every_n_epochs: 300
+  num_fid_samples: 10000
+  fid_batch_size: 256

@@ -1,0 +1,61 @@
+# ============================================================================
+# ImageNet-50 Pixel-Level Stable Baseline (SiT-L/16, no-CFG target)
+# Resolution: 256x256 raw pixel space (NO VAE)
+# Goal: stable 100 epoch model-scale ablation on one A800
+# ============================================================================
+
+loss_type: "baseline"
+
+model:
+  name: "DiT-L"
+  input_size: 256
+  in_channels: 3
+  patch_size: 16
+  hidden_size: 1024
+  depth: 24
+  num_heads: 16
+  mlp_ratio: 4.0
+  num_classes: 50
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "imagenet_pixel"
+  data_dir: "./data/imagenet50_real"
+  image_size: 256
+  num_workers: 8
+
+training:
+  batch_size: 96
+  grad_accum_steps: 1
+  lr: 5.0e-5
+  epochs: 100
+  warmup_epochs: 10
+  weight_decay: 0.0
+  betas: [0.9, 0.999]
+  max_grad_norm: 1.0
+  prediction_type: "velocity"
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  amp_dtype: "bfloat16"
+  use_compile: false
+  seed: 42
+  lr_schedule: "cosine"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "heun"
+  num_steps: 100
+  cfg_scale: 1.0
+
+logging:
+  use_wandb: false
+  log_every: 100
+  sample_every: 99999
+  save_every: 25

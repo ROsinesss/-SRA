@@ -1,0 +1,28 @@
+{
+  "project_sources": {
+    "models/dit.py": "86ff76a9ca80a8f6634f51ebbca0d0974966fd19d6e84426f55f491373073132",
+    "models/__init__.py": "9cc1cffe77c80ef4a71626301daf4b0a7c76e8efa9973577bfd7f554b5ff36bb",
+    "losses/mcr2.py": "95e400c59840c4cfd6489c0dc23bf7959ad94ba2e19ccc4219d8e3cb69bc4767",
+    "losses/mcr2_noema.py": "f2d59e2128c5b6c085ce5bf7b43cb472f284fef20fb0aa4144c50f420aeb3eda",
+    "losses/disploss.py": "211ce9a97eaa5816800a60f619bd19874a32fcf56011de304bb392cb14dd75a4",
+    "losses/rate_reduction.py": "1217887ca245ba92af10f996455b285b879e62a188ce99a38bc32112939a7ac6",
+    "losses/__init__.py": "75d4035f157f5a6dfd652031a822b95a08c4d6c8e7edf576de578148a6c1627b",
+    "scripts/places365_official_sit/train_places365_finetune_cached_latents.py": "7d70210485593f372ad6c82b3ec49e8b415003fae6a81de85e283f182553e4aa",
+    "scripts/places365_official_sit/geometry_pilot.py": "4270c443d24695f69fcf163b1ad30a4ca86f7889d4899c39f1be089effbe87e4",
+    "scripts/places365_official_sit/mechanism_pilot.py": "711417e42c976a45461f21aae74a39ab150f2c72a2d6c6a69641d3b083620aa8",
+    "scripts/places365_official_sit/restore_core_weights.py": "7a8f05b95afd1c7bcebf115df4869097c272cc5f3527177f114870331ca5b2d6",
+    "scripts/places365_official_sit/observe_core_models.py": "33de685306ee9e8371fcfe318f017d4f411ca9e914e08987a7eca00aad28c4fb",
+    "scripts/places365_official_sit/run_places365_geometry_pilot.py": "d8d95c39dfd881a667b8e2e440707953577663a661e6a7fabb9e2091cf4aa63d",
+    "scripts/places365_official_sit/run_mechanism_pilot.py": "3e62c6856e28561c4a8a35d0758c9f064423018627629b23bc561e073af90094",
+    "scripts/places365_official_sit/core_content_followup.py": "02abfe553ab2f64a424022be024325ad88c23d525b1028706d78867283e27bca",
+    "scripts/places365_official_sit/layer_guidance_pilot.py": "29ab6b4c6527b852ab8b076ff7d839e21e9ddc1ed2af814ce20682cf5fd11851",
+    "scripts/places365_official_sit/core_function_test.py": "36cf65658553244d9b0425b410d5a4ef5c9b6425562636c4d4b8e08b3b7f2d68",
+    "scripts/places365_official_sit/late_function_audit.py": "c0c9c96351fbf7ff61aed9a02b4e016cbcb5a505829a66a1e61ac403fbe2786f",
+    "scripts/places365_official_sit/teacher_velocity_overlap.py": "bc3801b4a34e5696576cda4d7cf135a28d4602681128ddb1e06d38a3f3058e85",
+    "scripts/places365_official_sit/teacher_mechanism_serial.py": "eea13eb0d05cc58c431b9c10aadbe5ee6b7fa96e91529f5ff3b4673bbc0f9ff0",
+    "scripts/places365_official_sit/noise_content_readout.py": "e0bbd36cb895ff82d50afaffa66c8857c88f44e11c28adbef451020410ad1f35",
+    "scripts/places365_official_sit/whiten_full.py": "87973441ca6d2cfd5132e4b698625839196348b4a9d5082cf29d1fbc8bd63d73",
+    "scripts/places365_official_sit/sra_pilot.py": "d7e53fcc25c6ca83324d2d0a38f31db3e19ebaf99b78a21e489eb998710ca001"
+  },
+  "scope": "Existing project modules must match these bytes; upload does not overwrite them"
+}

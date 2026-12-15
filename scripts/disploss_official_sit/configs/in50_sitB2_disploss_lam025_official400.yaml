@@ -1,0 +1,52 @@
+loss_type: "infonce"
+
+model:
+  name: "SiT-B/2"
+  input_size: 32
+  in_channels: 4
+  patch_size: 2
+  hidden_size: 768
+  depth: 12
+  num_heads: 12
+  mlp_ratio: 4.0
+  num_classes: 50
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "imagenet_latent"
+  data_dir: "./data/imagenet_latents_50"
+  image_size: 32
+  num_workers: 4
+
+training:
+  batch_size: 64
+  lr: 1.0e-4
+  epochs: 400
+  weight_decay: 0.0
+  betas: [0.9, 0.95]
+  max_grad_norm: 1.0
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  amp_dtype: "bfloat16"
+  seed: 42
+  lr_schedule: "constant"
+
+infonce:
+  lambda_: 0.25
+  feature_layer: 2
+  pool_mode: "flatten"
+
+sampling:
+  sampler: "heun"
+  num_steps: 250
+  cfg_scale: 1.0
+
+vae:
+  pretrained: "/path/to/mcr2diff_project/pretrained/sd-vae-ft-ema"
+  scale_factor: 0.18215
+
+logging:
+  log_every: 100
+  save_every: 50

@@ -1,0 +1,80 @@
+# ============================================================================
+# InfoNCE-Diffusion Baseline: CIFAR-10 配置文件
+# 说明: 使用 InfoNCE 分散损失 (原始 D&D 方法) 作为对比基准
+# ============================================================================
+
+loss_type: "infonce"  # 使用 InfoNCE 分散损失
+
+model:
+  name: "DiT-S/2"
+  input_size: 32
+  in_channels: 3
+  patch_size: 2
+  hidden_size: 384
+  depth: 12
+  num_heads: 6
+  mlp_ratio: 4.0
+  num_classes: 10
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "cifar10"
+  data_dir: "./datasets/cifar10"
+  image_size: 32
+  num_workers: 4
+
+training:
+  batch_size: 128
+  lr: 1.0e-4
+  epochs: 300
+  warmup_epochs: 0
+  weight_decay: 0.0
+  betas: [0.9, 0.95]
+  max_grad_norm: 1.0
+  prediction_type: "epsilon"
+  use_ema: true
+  ema_decay: 0.9999
+  seed: 42
+
+# InfoNCE 分散损失配置
+infonce:
+  lambda_: 0.5              # 分散损失权重 λ
+  lambda_warmup_epochs: 20  # λ 线性预热轮数
+  tau: 0.1                  # InfoNCE 温度参数 τ
+  normalize: true            # L2 归一化中间特征
+  feature_layer: 2           # 提取中间特征的 Transformer 块索引
+  pool_mode: "avg"           # 特征池化模式
+
+# 兼容: 保留 mcr2 配置 (不会被使用，但避免 KeyError)
+mcr2:
+  lambda_: 0.5
+  lambda_warmup_epochs: 20
+  eps: 0.5
+  normalize: true
+  ema_beta: 0.99
+  feature_layer: 2
+  pool_mode: "avg"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "ddim"
+  num_steps: 50
+  cfg_scale: 1.0
+
+logging:
+  use_wandb: true
+  project: "mcr2-diffusion"
+  log_every: 100
+  sample_every: 10
+  save_every: 50
+
+eval:
+  fid_every_n_epochs: 50
+  num_fid_samples: 50000
+  fid_batch_size: 256

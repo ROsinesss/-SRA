@@ -1,0 +1,13 @@
+{
+  "tag": "mcr2_lam01_checkpoint_final",
+  "config": "/path/to/mcr2diff_project/experiments/in50_v3/configs/mcr2_lam01.yaml",
+  "checkpoint": "/path/to/mcr2diff_project/experiments/in50_v3/outputs/mcr2_lam01/checkpoint_final.pt",
+  "epoch": 999,
+  "num_samples": 10000,
+  "FID": 172.38,
+  "sFID": null,
+  "IS_mean": 22.72,
+  "IS_std": 0.93,
+  "Precision": 0.005,
+  "Recall": 0.4151
+}

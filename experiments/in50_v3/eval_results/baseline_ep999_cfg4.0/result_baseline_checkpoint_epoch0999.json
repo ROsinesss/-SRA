@@ -1,0 +1,13 @@
+{
+  "tag": "baseline_checkpoint_epoch0999",
+  "config": "/path/to/mcr2diff_project/experiments/in50_v3/configs/baseline.yaml",
+  "checkpoint": "/path/to/mcr2diff_project/experiments/in50_v3/outputs/baseline/checkpoint_epoch0999.pt",
+  "epoch": 999,
+  "num_samples": 10000,
+  "FID": 115.3,
+  "sFID": null,
+  "IS_mean": 33.26,
+  "IS_std": 0.79,
+  "Precision": 0.0297,
+  "Recall": 0.1291
+}

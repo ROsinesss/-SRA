@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "image_id": "row_id // 2",
+  "row_order": [
+    "original",
+    "hflip"
+  ],
+  "writer_evidence": [
+    {
+      "path": "scripts/places365_official_sit/prepare_places365_parquet_latents.py",
+      "source_sha256": "a7535ba4da5fc0264c02cc9b4b84383613625f018b47ce715f85fa50b05fbccc",
+      "excerpt_start_line": 234,
+      "excerpt_end_line": 239,
+      "excerpt": [
+        "                    cropped = center_crop_arr(image, args.image_size)",
+        "                    image_buffer.append(image_to_tensor(cropped))",
+        "                    label_buffer.append(label)",
+        "                    if args.include_hflip:",
+        "                        image_buffer.append(image_to_tensor(cropped.transpose(Image.FLIP_LEFT_RIGHT)))",
+        "                        label_buffer.append(label)"
+      ],
+      "role": "Build-time layout evidence only; file need not exist on diagnostic server"
+    },
+    {
+      "path": "scripts/places365_official_sit/prepare_places365_official_latents.py",
+      "source_sha256": "69ec227cbba9599b7b067cd6f74b3f2b885b4ad3f05baa86f4ea8d192ea16a67",
+      "excerpt_start_line": 230,
+      "excerpt_end_line": 235,
+      "excerpt": [
+        "            cropped = center_crop_arr(image, args.image_size)",
+        "            image_buffer.append(image_to_tensor(cropped))",
+        "            label_buffer.append(label)",
+        "            if args.include_hflip:",
+        "                image_buffer.append(image_to_tensor(cropped.transpose(Image.FLIP_LEFT_RIGHT)))",
+        "                label_buffer.append(label)"
+      ],
+      "role": "Build-time layout evidence only; file need not exist on diagnostic server"
+    }
+  ],
+  "applicability": "Only the hash-pinned full cache with include_hflip=True and variants=2"
+}

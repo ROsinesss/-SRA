@@ -1,0 +1,65 @@
+# ============================================================================
+# DiT-B/2 Baseline (DDPM): ImageNet 256×256
+# 纯扩散损失，无正则项
+# ============================================================================
+
+model:
+  name: "DiT-B/2"
+  input_size: 32
+  in_channels: 4
+  patch_size: 2
+  hidden_size: 768
+  depth: 12
+  num_heads: 12
+  mlp_ratio: 4.0
+  num_classes: 1000
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "imagenet_latent"
+  data_dir: "./data/imagenet_latents"
+  image_size: 32
+  num_workers: 8
+
+loss_type: "baseline"
+
+training:
+  batch_size: 256
+  lr: 1.0e-4
+  epochs: 100
+  warmup_epochs: 0
+  weight_decay: 0.0
+  betas: [0.9, 0.95]
+  max_grad_norm: 1.0
+  prediction_type: "epsilon"
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  seed: 42
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "ddim"
+  num_steps: 50
+  cfg_scale: 1.5
+
+vae:
+  pretrained: "/path/to/mcr2diff_project/pretrained/sd-vae-ft-ema"
+  scale_factor: 0.18215
+
+logging:
+  use_wandb: false
+  project: "mcr2-diffusion-imagenet"
+  log_every: 100
+  sample_every: 10
+  save_every: 20
+
+eval:
+  fid_every_n_epochs: 20
+  num_fid_samples: 50000

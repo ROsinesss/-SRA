@@ -1,0 +1,26 @@
+loss_type: "baseline"
+
+model:
+  name: "SiT-XL/2"
+  input_size: 32
+  in_channels: 4
+  patch_size: 2
+  hidden_size: 1152
+  depth: 28
+  num_heads: 16
+  mlp_ratio: 4.0
+  num_classes: 365
+  class_dropout_prob: 0.1
+  learn_sigma: true
+
+training:
+  prediction_type: "velocity"
+
+sampling:
+  sampler: "heun"
+  num_steps: 250
+  cfg_scale: 1.5
+
+vae:
+  pretrained: "/path/to/mcr2diff_project/pretrained/sd-vae-ft-ema"
+  scale_factor: 0.18215

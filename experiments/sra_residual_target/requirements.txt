@@ -1,0 +1,13 @@
+# Existing OFFLINE mcr2diff environment; do not install/upgrade on the server.
+# Python3.10.13, CUDA12.1, A100-SXM4-40GB; same as the existing SRA pilot.
+torch==2.1.2
+torchvision==0.16.2
+timm==1.0.27
+numpy==1.26.3
+Pillow==10.0.1
+PyYAML==6.0.1
+diffusers==0.38.0
+tensorflow==2.12.0
+scipy==1.11.4
+einops==0.8.2
+tqdm==4.67.3

@@ -1,0 +1,41 @@
+#!/bin/bash
+# Submit once: two serial training forks, then four serial raw/EMA evaluations.
+set -euo pipefail
+PROJECT_ROOT="${PROJECT_ROOT:-/path/to/mcr2diff_project}"
+RUN_KEY="${RUN_KEY:-places365_sra_cosine_teacher_1k_v1}"
+cd "${PROJECT_ROOT}"
+if ! [[ "${RUN_KEY}" =~ ^places365_sra_cosine_teacher_1k_v1(_[A-Za-z0-9_-]+)?$ ]] || [ "${#RUN_KEY}" -gt 96 ]; then
+    echo '[error] use the new cosine teacher run key or a safe _suffix' >&2; exit 2
+fi
+for required in \
+    'results/places365_sitB2_ft_from_disploss_10ep_cached_hflip/checkpoints/0050000.pt' \
+    'data/places365_train_latents_official_hflip/latents.npy' \
+    'results/places365_sra_warm50k_1k_v2/PROTOCOL.json' \
+    'results/places365_sra_warm50k_1k_v2/SUMMARY.json' \
+    'experiments/sra_cosine_teacher_1k/PROJECT_SOURCES.json' \
+    'experiments/sra_cosine_teacher_1k/REFERENCE_EXPECTED.json'; do
+    if [ ! -s "${required}" ]; then
+        echo "[error] required existing source/control evidence missing: ${required}" >&2; exit 2
+    fi
+done
+export PROJECT_ROOT RUN_KEY
+script='scripts/places365_official_sit/slurm_sra_cosine_teacher_1k.sh'
+first="$(sbatch --parsable --job-name=sra_cos_train --export=ALL,PHASE=train "${script}")"
+first="${first%%;*}"
+if ! [[ "${first}" =~ ^[0-9]+$ ]]; then
+    echo "[error] unknown training response: ${first}; inspect squeue before retry" >&2; exit 2
+fi
+echo "[submitted] two serial1000-update cosine training forks job=${first}"
+if ! second="$(sbatch --parsable --job-name=sra_cos_eval --dependency="afterok:${first}" \
+    --export=ALL,PHASE=eval "${script}")"; then
+    echo "[error] training ${first} submitted, evaluation submission failed. Do NOT resubmit both." >&2
+    echo "[recovery] sbatch --dependency=afterok:${first} --export=ALL,PHASE=eval ${script}" >&2
+    exit 1
+fi
+second="${second%%;*}"
+if ! [[ "${second}" =~ ^[0-9]+$ ]]; then
+    echo "[error] unknown evaluation response: ${second}; inspect squeue before retry" >&2; exit 2
+fi
+echo "[submitted] four serial raw/EMA10K evaluations job=${second} afterok:${first}"
+echo '[notice] Two dependent24h-limit tasks; only oneA100 used at a time. Submit once.'
+echo '[notice] Old sources/results and all new student/teacher/evaluationEMA weights/samples retained. No cleanup.'

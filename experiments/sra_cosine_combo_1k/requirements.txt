@@ -1,0 +1,8 @@
+# Existing offline environment record only; do not install or upgrade.
+torch==2.1.2
+torchvision==0.16.2
+timm==1.0.27
+numpy==1.26.3
+Pillow==10.0.1
+PyYAML==6.0.1
+einops==0.8.2

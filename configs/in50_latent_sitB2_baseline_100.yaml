@@ -1,0 +1,71 @@
+# ============================================================================
+# ImageNet-50 Latent Baseline (SiT-B/2, no-CFG target)
+# Resolution: 32x32x4 VAE latent space, decoded to 256x256 for FID
+# Goal: first 100 epoch probe before considering 400k-step training
+# ============================================================================
+
+loss_type: "baseline"
+
+model:
+  name: "SiT-B/2"
+  input_size: 32
+  in_channels: 4
+  patch_size: 2
+  hidden_size: 768
+  depth: 12
+  num_heads: 12
+  mlp_ratio: 4.0
+  num_classes: 50
+  class_dropout_prob: 0.1
+  learn_sigma: false
+
+data:
+  name: "imagenet_latent"
+  data_dir: "./data/imagenet_latents_50"
+  image_size: 32
+  num_workers: 8
+
+training:
+  batch_size: 256
+  grad_accum_steps: 1
+  lr: 1.0e-4
+  epochs: 100
+  warmup_epochs: 0
+  weight_decay: 0.0
+  betas: [0.9, 0.95]
+  max_grad_norm: 1.0
+  prediction_type: "velocity"
+  use_ema: true
+  ema_decay: 0.9999
+  use_amp: true
+  amp_dtype: "bfloat16"
+  use_compile: false
+  seed: 42
+  lr_schedule: "cosine"
+
+diffusion:
+  num_timesteps: 1000
+  beta_start: 0.0001
+  beta_end: 0.02
+  beta_schedule: "linear"
+
+sampling:
+  sampler: "heun"
+  num_steps: 250
+  cfg_scale: 1.0
+
+vae:
+  pretrained: "/path/to/mcr2diff_project/pretrained/sd-vae-ft-ema"
+  scale_factor: 0.18215
+
+logging:
+  use_wandb: false
+  project: "mcr2-diffusion-in50-latent"
+  log_every: 100
+  sample_every: 99999
+  save_every: 20
+
+eval:
+  num_fid_samples_fast: 10000
+  num_fid_samples_final: 50000
+  fid_batch_size: 128
